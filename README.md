@@ -3,116 +3,135 @@
 
 ### Comparative Machine Learning and Intelligent Decision Support
 
-![Python](https://img.shields.io/badge/Python-Programming-blue?logo=python)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-Machine_Learning-orange?logo=scikitlearn)
-![AI](https://img.shields.io/badge/AI-Decision_Support-purple)
-![RL](https://img.shields.io/badge/Reinforcement_Learning-Q--Learning-blue)
-![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**Author:** Kalkidan Debassu  
-**University:** University of the District of Columbia  
-**Course:** Advanced Algorithms for Data Science  
-**Project Type:** Graduate-Level Artificial Intelligence Project  
-**Year:** 2026
+## Overview
 
-## Project Overview
+The AI Decision Extraction System is an applied artificial intelligence research project that investigates how machine learning outputs can be transformed into structured, interpretable decisions.
 
-The AI Decision Extraction System is an applied artificial intelligence project that transforms machine learning outputs into structured, interpretable decisions.
+The framework integrates supervised learning, unsupervised learning, graph-based clustering, neural networks, and reinforcement learning across four experimental domains.
 
-Rather than focusing exclusively on model training and prediction accuracy, the project investigates how different AI algorithms can support ranking, segmentation, classification, confidence assessment, and sequential decision-making.
+The research examines predictive performance, algorithm suitability, computational complexity, and the practical interpretation of model outputs.
 
-The system integrates supervised learning, unsupervised learning, graph-based clustering, and reinforcement learning across four different problem domains.
+## Problem Statement
 
-![Repository Preview](artifacts/repository_preview.svg)
+Machine learning models generate predictions, classifications, probabilities, and numerical estimates. However, these outputs do not always translate directly into useful decisions.
 
-## Project Objectives
+The AI Decision Extraction System addresses this gap by investigating how algorithm outputs can support structured rankings, segmentation, confidence assessment, and sequential decision-making.
 
-- Implement and compare multiple artificial intelligence algorithms.
-- Transform raw model predictions into structured decision outputs.
-- Evaluate predictive accuracy and computational complexity.
-- Investigate scalability, interpretability, and algorithm suitability.
-- Generate rankings, classifications, risk categories, and learned policies.
+## Research Objectives
+
+- Implement and compare multiple machine learning algorithms.
+- Transform predictive outputs into structured decisions.
+- Evaluate classification, regression, and clustering performance.
+- Investigate computational complexity and algorithm scalability.
+- Examine prediction confidence and model behavior.
+- Generate learned decision policies through reinforcement learning.
 
 ## System Architecture
 
-```mermaid
-flowchart TD
-    A[Input Datasets] --> B[Preprocessing and Feature Analysis]
-    B --> C[Machine Learning Algorithms]
-    C --> D[K-Means]
-    C --> E[Lambda-Connectedness]
-    C --> F[Support Vector Machines]
-    C --> G[Neural Networks]
-    C --> H[Q-Learning]
-    D --> I[Decision Extraction Layer]
-    E --> I
-    F --> I
-    G --> I
-    H --> I
-    I --> J[Rankings and Top-K Selections]
-    I --> K[Segments and Classification]
-    I --> L[Confidence and Risk Categories]
-    I --> M[Sequential Decision Policies]
+```text
+                    Input Datasets
+                          |
+                  Data Preprocessing
+                          |
+     +--------------------+--------------------+
+     |                    |                    |
+ Supervised           Unsupervised       Reinforcement
+  Learning              Learning           Learning
+     |                    |                    |
+ SVM / SVR             K-Means            Q-Learning
+ Neural Networks     Graph Clustering          |
+     |                    |                    |
+     +--------------------+--------------------+
+                          |
+                   Model Outputs
+                          |
+               Decision Extraction
+                          |
+     +----------+---------+---------+----------+
+     |          |                   |          |
+  Rankings  Segmentation      Classification Policy
+                               & Confidence
+                          |
+                Performance Evaluation
 ```
 
-## Datasets
+This conceptual architecture illustrates the experimental workflow from data processing and algorithm selection to structured decision outputs and evaluation.
+
+## Experimental Datasets
 
 | Dataset | Size | Application |
 |---|---:|---|
-| California Housing | 20,640 samples | Regression and market segmentation |
+| California Housing | 20,640 samples | Regression and housing segmentation |
 | Breast Cancer Wisconsin | 569 samples | Binary classification |
-| MNIST | 70,000 available images | Multiclass digit classification |
-| FrozenLake | 16 environment states | Reinforcement learning |
+| MNIST | 70,000 available images | Multiclass image classification |
+| FrozenLake | 16 environment states | Sequential decision-making |
 
-The MNIST comparative experiments use a subset of 12,000 samples to reduce computational requirements.
+The MNIST comparison uses a subset of 12,000 samples to reduce computational requirements.
 
-## Implemented Algorithms
+## Research Methodology
 
-### Supervised Learning
+### 1. Supervised Learning
+
+Supervised learning algorithms are implemented for classification and regression tasks.
 
 - Support Vector Classifier (SVC)
 - Support Vector Regression (SVR)
 - Multilayer Perceptron Classifier (MLP)
 - Multilayer Perceptron Regressor (MLP)
 
-### Unsupervised Learning
+The experiments evaluate predictive accuracy, regression error, classification performance, and confidence-based decision outputs.
+
+### 2. Unsupervised Learning
+
+Unsupervised learning methods are used to identify patterns and group related observations.
 
 - K-Means clustering
 - Lambda-connectedness graph clustering
-- Principal Component Analysis
+- Principal Component Analysis (PCA)
 
-### Reinforcement Learning
+Graph-based clustering investigates relationships between observations through similarity thresholds and connected components.
 
-- Tabular Q-learning
-- Exploration and exploitation
-- State-action value estimation
-- Random policy baseline comparison
+### 3. Reinforcement Learning
 
-## Decision Extraction Layer
+Tabular Q-learning is implemented in the FrozenLake environment to investigate sequential decision-making.
 
-The decision extraction layer converts algorithm outputs into practical, interpretable information.
+The experiment considers:
+
+- State-action value estimation.
+- Exploration and exploitation.
+- Policy learning.
+- Comparison against a random policy baseline.
+
+### 4. Decision Extraction
+
+The decision extraction process converts model outputs into structured information.
 
 | Application | Decision Output |
 |---|---|
-| Housing Analysis | Ranked cities and affordability segments |
-| Breast Cancer Analysis | Classification and model-confidence rankings |
-| MNIST Classification | Most and least confident digit predictions |
+| Housing Regression | Ranked housing estimates and approximate city rankings |
+| Housing Clustering | Housing segments and regional groupings |
+| Breast Cancer Classification | Predicted classes and confidence rankings |
+| MNIST Classification | High-confidence and low-confidence digit predictions |
+| Graph-Based Clustering | Connected components |
 | FrozenLake | Learned state-action policy |
-| Graph-Based Clustering | Connected components and regional groupings |
 
-Housing city names are approximated using nearest-major-city mapping from geographic coordinates.
+Housing city labels are approximated through geographic mapping to nearby major cities.
 
-The breast cancer analysis is an educational classification experiment and is not intended for clinical diagnosis.
+The breast cancer experiment is intended for educational machine learning research and is not a clinical diagnostic system.
 
-## Model Evaluation
+## Experimental Results
 
 ### California Housing Regression
 
 | Model | RMSE | R² |
 |---|---:|---:|
 | Support Vector Regression | 0.5657 | 0.7558 |
-| Neural Network | 0.5127 | 0.7994 |
+| Neural Network | **0.5127** | **0.7994** |
 
 The neural network achieved lower prediction error and higher explained variance in the recorded experiment.
 
@@ -120,63 +139,75 @@ The neural network achieved lower prediction error and higher explained variance
 
 | Model | Accuracy | Precision | Recall | F1 Score |
 |---|---:|---:|---:|---:|
-| SVM | 98.25% | 98.61% | 98.61% | 98.61% |
+| Support Vector Machine | **98.25%** | **98.61%** | **98.61%** | **98.61%** |
 | Neural Network | 96.49% | 98.57% | 95.83% | 97.18% |
 
-SVM achieved higher classification accuracy and F1 score in the evaluated split.
+The Support Vector Machine achieved higher classification accuracy and F1 score on the evaluated data split.
 
-### MNIST Classification
+### MNIST Digit Classification
 
 | Model | Accuracy |
 |---|---:|
-| SVM | 96.54% |
+| Support Vector Machine | **96.54%** |
 
-### Clustering Results
+The recorded experiment demonstrates the classification performance of SVM on the selected MNIST subset.
+
+### Clustering Evaluation
 
 | Dataset | Algorithm | Silhouette Score |
 |---|---|---:|
 | California Housing | K-Means | 0.3062 |
-| California Housing | Lambda-connectedness | 0.3619 |
-| Breast Cancer | K-Means | 0.3450 |
+| California Housing | Lambda-connectedness | **0.3619** |
+| Breast Cancer Wisconsin | K-Means | 0.3450 |
 
 Lambda-connectedness identified 18 connected components in the housing experiment.
 
-These results describe the notebook's recorded experiments and do not represent universal performance guarantees.
+### Results Interpretation
+
+The experimental findings illustrate that algorithm performance depends on the task, dataset, and evaluation criteria.
+
+- Neural networks achieved stronger regression performance in the housing experiment.
+- Support Vector Machines achieved stronger classification performance in the breast cancer experiment.
+- Lambda-connectedness achieved a higher silhouette score than K-Means in the recorded housing clustering experiment.
+
+These results are specific to the recorded experiments and should not be interpreted as universal algorithm performance guarantees.
 
 ## Algorithm Complexity Analysis
 
-The project examines computational trade-offs across:
+The research investigates computational trade-offs across the implemented algorithms.
 
-- K-Means iterative centroid optimization.
-- Kernel-based support vector machines.
-- Neural network training and parameter optimization.
-- Pairwise similarity and connected-component construction.
-- Q-learning convergence and exploration.
+| Algorithm | Computational Consideration |
+|---|---|
+| K-Means | Iterative centroid optimization |
+| Support Vector Machines | Kernel-based computation and training scalability |
+| Neural Networks | Parameter optimization and training complexity |
+| Graph-Based Clustering | Pairwise similarity computation and connected components |
+| Q-Learning | Exploration requirements and policy convergence |
 
-The comparison considers runtime, scalability, interpretability, prediction performance, and suitability for different problem types.
+The analysis considers computational cost, scalability, predictive performance, interpretability, and suitability for different problem domains.
 
-## Key Engineering Contributions
+## Research Contributions
 
-- Implemented a comparative multi-algorithm AI framework.
-- Developed graph-based clustering using similarity thresholds and connected components.
-- Integrated supervised and unsupervised learning techniques.
-- Implemented reinforcement learning in a stochastic environment.
-- Developed structured decision extraction from model predictions.
-- Applied statistical evaluation and computational complexity analysis.
-- Generated interpretable rankings, confidence assessments, and policy outputs.
+- Developed a comparative multi-algorithm AI framework.
+- Implemented supervised and unsupervised learning across multiple experimental datasets.
+- Investigated graph-based clustering using similarity thresholds and connected components.
+- Applied reinforcement learning to sequential decision-making.
+- Converted predictive outputs into rankings, confidence assessments, segments, and learned policies.
+- Evaluated algorithm performance using task-specific metrics.
+- Examined computational complexity and algorithm suitability.
 
 ## Technology Stack
 
-| Category | Technology |
+| Category | Technologies |
 |---|---|
-| Programming | Python |
+| Programming Language | Python |
 | Machine Learning | Scikit-learn |
 | Neural Networks | Multilayer Perceptron |
 | Reinforcement Learning | Gymnasium |
-| Data Processing | NumPy, Pandas |
+| Data Processing | Pandas, NumPy |
 | Visualization | Matplotlib, Seaborn |
-| Development | Jupyter Notebook |
-| Version Control | Git and GitHub |
+| Development Environment | Jupyter Notebook |
+| Version Control | Git, GitHub |
 
 ## Repository Structure
 
@@ -193,73 +224,100 @@ AI-Decision-Extraction-System/
 └── .gitignore
 ```
 
-## Installation and Usage
+## Installation and Reproduction
 
-### Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/kalina0817/AI-Decision-Extraction-System.git
 cd AI-Decision-Extraction-System
 ```
 
-### Create a Virtual Environment
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment on Windows PowerShell:
 
 ```powershell
-python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-### Install Dependencies
+For macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Launch Jupyter
+### 4. Launch Jupyter Notebook
 
 ```bash
 jupyter notebook
 ```
 
-Open the following notebook and execute the cells sequentially:
+Open the following notebook:
 
 ```text
 notebooks/Advanced_DS_Final_Project_New.ipynb
 ```
 
-Some datasets are downloaded through scikit-learn and OpenML. An internet connection may be required during the initial execution.
+Execute the notebook cells sequentially to reproduce the experimental workflow.
 
-## Limitations
+An internet connection may be required to download datasets during the initial execution.
 
-- Model performance depends on dataset characteristics and preprocessing.
-- The MNIST experiment uses a reduced dataset for computational efficiency.
-- Graph-based clustering has substantial pairwise computational costs.
-- Confidence scores should not be interpreted as guaranteed prediction correctness.
-- The housing city mapping is approximate.
-- Healthcare-related outputs require further independent validation and domain expertise.
+## Research Limitations
 
-## Future Work
+| Dimension | Limitation |
+|---|---|
+| Dataset Dependency | Model performance depends on dataset characteristics and preprocessing. |
+| Computational Scalability | Graph-based clustering involves substantial pairwise computational costs. |
+| Sample Size | The MNIST experiment uses a reduced dataset. |
+| Confidence Interpretation | Prediction confidence does not guarantee correctness. |
+| Geographic Interpretation | Housing city mapping is approximate. |
+| Domain Validation | Healthcare-related predictions require independent validation and domain expertise. |
 
-- Improve graph scalability through approximate nearest-neighbor methods.
+## Future Research Directions
+
+- Investigate scalable graph-based clustering techniques.
 - Incorporate additional deep learning architectures.
-- Improve confidence calibration and model explainability.
-- Explore more complex reinforcement learning environments.
-- Develop an interactive AI decision-support application.
+- Improve prediction confidence calibration.
+- Explore model explainability techniques.
+- Evaluate more complex reinforcement learning environments.
+- Conduct additional experiments across independent datasets.
+- Develop an interactive intelligent decision-support application.
+
+## Research Areas
+
+- Artificial Intelligence
+- Applied Machine Learning
+- Intelligent Decision Support
+- Graph-Based Clustering
+- Neural Networks
+- Reinforcement Learning
+- Predictive Analytics
+- Computational Complexity
 
 ## Project Notebook
 
-[View the complete research and implementation notebook](notebooks/Advanced_DS_Final_Project_New.ipynb)
+[View the complete research implementation and experimental results](notebooks/Advanced_DS_Final_Project_New.ipynb)
 
 ## License
 
-This project is licensed under the MIT License.
+This project is distributed under the [MIT License](LICENSE).
 
 ## Author
 
 **Kalkidan Debassu**
 
-AI Engineer | M.S. in Computer Science
-
+M.S. in Computer Science  
 University of the District of Columbia
 
-[GitHub Profile](https://github.com/kalina0817)
+[GitHub](https://github.com/kalina0817) | [LinkedIn](https://www.linkedin.com/in/kalkidandebassu/)
